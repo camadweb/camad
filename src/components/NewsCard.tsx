@@ -3,10 +3,10 @@ import { urlFor } from "@/sanity/lib/image"
 
 type NewsCardProps = {
   image: any,
-  category: string,
-  date: string,
-  title: string,
-  summary: string,
+  category?: string,
+  date?: string,
+  title?: string,
+  summary?: string,
 }
 
 export default function NewsCard({ image, category, date, title, summary }: NewsCardProps) {
@@ -14,17 +14,19 @@ export default function NewsCard({ image, category, date, title, summary }: News
     <div>
       <article className="flex flex-col group select-none cursor-pointer">
         <div className="overflow-hidden rounded-lg mb-3">
-          <Image
-            src={urlFor(image).width(500).height(500).url()}
-            alt={title + " image"}
-            width={500}
-            height={500}
-            className="aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
+          {image?.asset && (
+            <Image
+              src={urlFor(image).width(500).height(500).url()}
+              alt={(title ?? "") + " image"}
+              width={500}
+              height={500}
+              className="aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          )}
         </div>
         <div className="mb-2 flex items-center gap-2">
           <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-primary">
-            {category.toUpperCase()}
+            {(category || "NEWS").toUpperCase()}
           </span>
           <span className="text-xs text-foreground/75">{date}</span>
         </div>

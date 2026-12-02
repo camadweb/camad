@@ -15,7 +15,7 @@ export const postType = defineType({
       name: 'summary',
       type: 'string',
       description: '1 sentance summary',
-      validation: (rule) => rule.required(),
+      validation: (rule) => rule.required().max(200),
     }),
     defineField({
       name: 'slug',
@@ -44,6 +44,7 @@ export const postType = defineType({
       name: 'publishedAt',
       type: 'datetime',
       initialValue: () => new Date().toISOString(),
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'body',

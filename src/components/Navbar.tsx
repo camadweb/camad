@@ -51,13 +51,15 @@ export default function Navbar({ background = false, welsh = false }: {
 
   const pathname = usePathname();
 
-  const englishPath = pathname.startsWith("/cy")
-    ? pathname.replace(/^\/cy/, "") || "/"
-    : pathname;
+  const switchPath = pathname.replace(/^(\/cy)?\/news\/.+/, "$1/news");
 
-  const welshPath = pathname.startsWith("/cy")
-    ? pathname
-    : `/cy${pathname === "/" ? "" : pathname}`;
+  const englishPath = switchPath.startsWith("/cy")
+    ? switchPath.replace(/^\/cy/, "") || "/"
+    : switchPath;
+
+  const welshPath = switchPath.startsWith("/cy")
+    ? switchPath
+    : `/cy${switchPath === "/" ? "" : switchPath}`;
 
   return (
     <div className={`top-0 left-0 w-full z-50 

@@ -33,7 +33,7 @@ export async function getService(lang: 'en' | 'cy' = 'en') {
 export async function getPosts(lang: 'en' | 'cy' = 'en') {
   const type = lang === 'cy' ? 'postCy' : 'post'
   return await client.fetch(`
-    *[_type == $type] | order(publishedAt desc){
+    *[_type == $type && defined(slug.current)] | order(publishedAt desc){
       _id,
       title,
       summary,
@@ -44,6 +44,14 @@ export async function getPosts(lang: 'en' | 'cy' = 'en') {
       publishedAt
     }
   `, { type })
+}
+
+export async function getPost(slug: string, lang: 'en' | 'cy' = 'en') {
+  const type = lang === 'cy' ? 'postCy' : 'post'
+  return client.fetch(
+    `*[_type == $type && lower(slug.current) == $slug][0]`,
+    { type, slug: slug.toLowerCase() }
+  )
 }
 
 export async function getContact(lang: 'en' | 'cy' = 'en') {
